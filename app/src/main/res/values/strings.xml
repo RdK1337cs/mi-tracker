@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Mi Tracker</string>
+    <string name="keylog_service_name">Mi Tracker - Teclado</string>
+    <string name="accessibility_desc">Registra localmente el texto que escribes en tus propias apps para llevar un historial personal.</string>
+    <string name="loc_channel_name">Registro de ubicación</string>
+    <string name="loc_channel_desc">Servicio que registra tu ubicación GPS en segundo plano.</string>
+    <string name="loc_notification_title">Mi Tracker activo</string>
+    <string name="loc_notification_text">Registrando tu ubicación y teclado localmente.</string>
+</resources>

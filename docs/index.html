@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi Tracker</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:760px;margin:40px auto;padding:0 16px;line-height:1.6}
+code{background:#f2f2f2;padding:2px 6px;border-radius:4px;font-size:.9em}
+pre{background:#f6f8fa;padding:12px;border-radius:6px;overflow-x:auto}
+h1{color:#1B5E20}
+.aviso{background:#fff8e1;border-left:4px solid #f9a825;padding:10px 14px;border-radius:4px}
+</style>
+</head>
+<body>
+<h1>Mi Tracker</h1>
+<p>Aplicación Android para uso personal que registra localmente lo que escribes y tu ubicación GPS, y envía los datos a tu servidor, a un bot de Telegram o a una hoja de Google Sheets.</p>
+
+<div class="aviso">
+<strong>Aviso:</strong> uso exclusivo en dispositivos propios. El rastreo o la instalación sin consentimiento es ilegal. Esta app no está oculta: aparece en Ajustes &gt; Apps y su servicio de accesibilidad es visible en Ajustes &gt; Accesibilidad.
+</div>
+
+<h2>Instalación rápida</h2>
+<ol>
+<li>Compila el APK con Android Studio (JDK 17) e instálalo en tu teléfono.</li>
+<li>En la app: concede permisos de ubicación, activa "Captura de teclado" desde Accesibilidad e inicia el GPS.</li>
+<li>Configura un destino de envío (abajo).</li>
+</ol>
+
+<h2>Destinos de envío</h2>
+<h3>1. Google Sheets (gratis, sin servidor)</h3>
+<ol>
+<li>Abre <code>script.google.com</code> → Nuevo proyecto → pega el contenido de <code>server/apps_script.gs</code>.</li>
+<li>Cambia <code>TOKEN</code> por tu secreto y ejecuta <code>setup</code> una vez (autoriza).</li>
+<li>Implementar → Nueva implementación → Aplicación web → "Cualquier persona".</li>
+<li>En la app Android usa: <code>https://script.google.com/macros/s/TU_ID/exec?token=TU_SECRETO</code></li>
+</ol>
+
+<h3>2. Servidor PHP propio</h3>
+<p>Sube <code>server/receive.php</code> y <code>server/view.php</code> a un hosting PHP con SQLite y usa:
+<pre>https://tudominio.com/receive.php?token=TU_SECRETO</pre>
+
+<h3>3. Telegram</h3>
+<p>Crea un bot con @BotFather, consigue tu chat_id (ej. @userinfobot) y pégalos en la app.</p>
+
+<h2>Notas sobre GitHub Pages</h2>
+<p>Esta página es documentación estática. GitHub Pages no ejecuta PHP, por eso los datos se reciben con Google Apps Script o un hosting PHP, no aquí.</p>
+
+<p><em>Repo: github.com/RdK1337cs/mi-tracker</em></p>
+</body>
+</html>
